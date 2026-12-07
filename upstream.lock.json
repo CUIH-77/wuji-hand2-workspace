@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repositories": [
+    {"directory": "wuji-sdk", "url": "https://github.com/wuji-technology/wuji-sdk.git", "commit": "9bf6936f18f8504954fd260935042170981843da"},
+    {"directory": "wuji-sim", "url": "https://github.com/wuji-technology/wuji-sim.git", "commit": "af850cabfcd1b4e84b259d8930783c992263607a"},
+    {"directory": "wuji-mjlab", "url": "https://github.com/wuji-technology/wuji-mjlab.git", "commit": "5fcc7118b3c49ecae160802544791f1488badb14", "recursive_submodules": true}
+  ],
+  "reorient_assets": {
+    "url": "https://github.com/wuji-technology/wuji-mjlab/releases/download/v2026.10.22/wuji-mjlab-v2026.10.22-assets.zip",
+    "cache_path": "~/.cache/wuji-sim/wuji-mjlab-v2026.10.22-assets.zip",
+    "sha256": "3a2cc3362a2aec1df6db8ec1b4007174d2ccbf7595c968e33e2b542548d53654",
+    "policy_sha256": "bac968c231525eb7820a535f1fd274566889b2ad20e046af3ba041f8672533aa"
+  }
+}

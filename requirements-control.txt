@@ -1,0 +1,6 @@
+-e ./wuji-sim
+mujoco==3.11.0
+numpy==2.4.6
+pillow==13.0.0
+wuji-hand2-2-description==2026.11.18
+wuji-sdk==2026.12.7

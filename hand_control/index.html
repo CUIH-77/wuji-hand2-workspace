@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WUJI · 手势控制台</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--card:#141e29;--line:#283747;--ink:#e8f0f6;--muted:#93a6b8;--accent:#59d9c7;--red:#ff727c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif}main{max-width:1180px;margin:auto;padding:30px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.brand{font-size:13px;letter-spacing:3px;color:var(--accent);font-weight:700}h1{font-size:28px;letter-spacing:-.5px;margin:3px 0}p{margin:4px 0;color:var(--muted)}.tag{border:1px solid var(--line);border-radius:30px;padding:5px 13px;font-size:13px}.tag.live{color:var(--red);border-color:var(--red)}.grid{display:grid;grid-template-columns:minmax(360px,1.35fr) minmax(340px,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}.preview{padding:0;overflow:hidden;position:relative;min-height:480px;display:flex;justify-content:center;align-items:center;background:#132131}.preview img{width:100%;height:610px;object-fit:contain;display:block}.preview-top{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:10px}.preview .tag{background:#0b1118c9}.camera{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px}.camera button{width:auto;padding:7px 15px;background:#0b1118d9}.label{font-size:12px;letter-spacing:1px;color:var(--muted);margin-bottom:11px}.poses{display:grid;grid-template-columns:1fr 1fr;gap:10px}button{border:1px solid var(--line);background:#1c2a38;color:var(--ink);border-radius:10px;padding:13px 16px;font:inherit;cursor:pointer;transition:background .15s,border-color .15s}button:hover:not(:disabled){border-color:var(--accent);background:#203c43}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}.pose{text-align:left;min-height:87px}.pose span{display:block;font-size:18px;font-weight:600}.pose small{color:var(--muted)}.pose.selected{border-color:var(--accent);background:#1b3a3b}.divider{height:1px;background:var(--line);margin:22px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1;padding:10px 8px;font-size:14px}.primary{background:var(--accent);border-color:var(--accent);color:#05241f;font-weight:700}.stop{display:block;width:100%;margin-top:12px;border-color:#854550;color:#ffbac0;background:#3b242d;font-weight:700}.stop:hover:not(:disabled){border-color:var(--red);background:#552b35}.notice{font-size:13px;line-height:1.7;margin-top:12px}.message{margin-top:16px;border-radius:10px;background:#0c161f;padding:12px 14px;font-size:13px;min-height:48px}.error{color:#ff9ca4;white-space:pre-wrap;margin-top:5px}.values{margin-top:18px}.values summary{cursor:pointer;color:var(--muted);font-size:13px}.scroll{overflow:auto;max-height:280px;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid var(--line);padding:7px 8px}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500}.foot{margin-top:17px;font-size:12px;color:var(--muted)}.dot{height:7px;width:7px;display:inline-block;border-radius:50%;background:var(--accent);margin-right:7px}.offline .dot{background:var(--muted)}.live .dot{background:var(--red)}code{font:12px/1.5 ui-monospace,monospace;background:#0b1118;padding:3px 6px;border-radius:4px}.limit{margin-top:12px;display:none;font-size:12px;color:#e9c58a}.limit button{width:100%;padding:9px;font-size:13px;margin-top:8px}#network{color:#ffc789}
+@media(max-width:800px){main{padding:20px 14px}.grid{grid-template-columns:1fr}.preview{min-height:350px}.preview img{height:430px}header{align-items:flex-start}h1{font-size:23px}.card{padding:18px}.preview{padding:0}}
+.tag{white-space:nowrap;flex-shrink:0}
+</style>
+</head>
+<body><main>
+<header><div><div class="brand">WUJI HAND 2</div><h1>手势控制台</h1><p>先在仿真中预览，再让实体手跟随同一组关节目标。</p></div><div class="tag" id="mode">仿真预览</div></header>
+<div class="grid">
+ <section class="card preview" aria-label="仿真预览">
+  <div class="preview-top"><span class="tag">右手 · 20 个关节</span><span class="tag" id="motion">正在加载</span></div>
+  <img id="preview" alt="WUJI 右手仿真画面">
+  <div class="camera"><button data-camera="preview">全景</button><button data-camera="front">正面</button><button data-camera="side">侧面</button><button data-camera="back">背面</button></div>
+ </section>
+ <section class="card" aria-label="手势与实体控制">
+  <div class="label">01 / 选择手势</div>
+  <div class="poses">
+   <button class="pose" data-pose="open"><span>张开</span><small>回到张开姿态</small></button>
+   <button class="pose" data-pose="half_grip"><span>半握</span><small>手指柔和弯曲</small></button>
+   <button class="pose" data-pose="fist"><span>握拳</span><small>五指逐步闭合</small></button>
+   <button class="pose" data-pose="pinch"><span>捏合</span><small>拇指与食指对合</small></button>
+  </div>
+  <p class="notice">切换手势先经过张开姿态，目标角速度不超过 0.20 rad/s。仿真与实机会有跟踪误差。</p>
+  <div class="divider"></div>
+  <div class="label">02 / 实体手跟随</div>
+  <div class="row"><span id="connection" class="offline"><i class="dot"></i>实体手未连接</span><span class="small" id="firmware"></span></div>
+  <div class="small" id="serial">WH2KA01261031012</div>
+  <div class="actions"><button id="connect">连接实体手</button><button id="arm" class="primary" disabled>开启实体跟随</button></div>
+  <div class="limit" id="limitBox">设备软限位尚未启用。可查看下方关节范围，再将官方模型限位写入设备。此操作不使能电机，并保留已有的有效限位。<button id="limits" disabled>应用模型软限位（不运动）</button></div>
+  <button id="stop" class="stop">停止跟随 / 停止预览动作</button>
+  <p class="notice" id="permission">当前仅预览。实体控制需用 <code>--allow-real</code> 启动。</p>
+  <p class="notice">开启实体跟随会使能电机。请固定设备、保持空载，清空手指活动范围，并退出其他实体手控制程序。停止跟随会释放驱动力。</p>
+  <div class="message"><div id="message">正在加载仿真模型…</div><div id="error" class="error" role="alert"></div><div id="network"></div><div id="lastFault" class="notice" style="white-space:pre-wrap"></div></div>
+ </section>
+</div>
+<details class="card values"><summary>关节目标、实体反馈与模型限位（rad）</summary><div class="scroll"><table><thead><tr><th>关节</th><th>目标角度</th><th>实体角度</th><th>电流 A</th><th>温度 ℃</th><th>诊断码</th><th>模型下限</th><th>模型上限</th></tr></thead><tbody id="joints"></tbody></table></div></details>
+<div class="foot">页面失去心跳、反馈超时或控制循环异常时，程序会尝试失能并停止跟随，不会自动重新使能。网页停止按钮依赖电脑与网络，不能替代设备现场处置。</div>
+</main>
+<script nonce="__TOKEN__">
+const token='__TOKEN__', client=crypto.randomUUID(), labels={open:'张开',half_grip:'半握',fist:'握拳',pinch:'捏合',hold:'保持'};
+let current={},running=true,localError='';
+const $=id=>document.getElementById(id);
+async function action(action,extra={}){
+ try{const response=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Control-Token':token},body:JSON.stringify({action,client,...extra})});const result=await response.json();if(!response.ok)throw Error(result.error||'操作失败');localError='';return true;}
+ catch(error){localError=error.message;if(action!=='heartbeat')$('error').textContent=localError;return false;}
+}
+function draw(s){
+ current=s;const live=s.armed||s.arming,stale=s.connected&&s.feedback_age>.35;
+ $('mode').textContent=s.arming?'正在使能':s.armed?'实体跟随已开启':'仿真预览';$('mode').classList.toggle('live',live);
+ $('connection').innerHTML='<i class="dot"></i>'+(stale?'实体手反馈超时':s.connected?(live?'实体手已使能':'实体手已连接 · 未使能'):'实体手未连接');$('connection').className=live?'live':s.connected?'':'offline';
+ $('firmware').textContent=s.connected?s.firmware||'':'';$('serial').textContent=s.sn||'';
+ $('connect').textContent=s.connected?'断开实体手':'连接实体手';$('connect').disabled=!s.ready||live;
+ $('arm').disabled=!s.ready||!s.allow_real||!s.connected||!s.limits_ready||live||!!s.error||stale;
+ $('limits').disabled=!s.allow_real||!s.connected||live;
+ $('limitBox').style.display=s.connected&&!s.limits_ready?'block':'none';
+ $('permission').textContent=s.allow_real?'实体跟随入口已开放。先连接、检查限位，再主动开启。':'当前仅仿真预览；如需设置限位及跟随，请用 --allow-real 重新启动。';
+ $('message').textContent=s.message||'';$('error').textContent=s.error||localError;
+ if(s.last_fault){const event=s.last_fault;const when=new Date(event.timestamp).toLocaleString('zh-CN',{timeZone:'Asia/Singapore',hour12:false});$('lastFault').textContent='最近保护事件（历史记录）：'+when+'\n'+event.faults.map(f=>`${f.label} / NID ${f.nid} · ${f.hex} ${f.name} [${f.severity}]\n${f.description}：${f.cause}\n${f.resolution}`).join('\n');}else{$('lastFault').textContent='';}
+ $('motion').textContent=s.pose==='hold'?'保持当前姿态':(labels[s.pose]||'预览')+(s.moving?' · 过渡中':' · 保持');
+ document.querySelectorAll('[data-pose]').forEach(b=>{b.classList.toggle('selected',b.dataset.pose===s.pose);b.disabled=!s.ready||s.arming});
+ if(s.target){let html='';const fingers=['拇指','食指','中指','无名指','小指'];for(let i=0;i<20;i++){const d=s.diagnostics?.[i];html+=`<tr><td>${fingers[Math.floor(i/4)]} S${i%4+1}</td><td>${s.target[i].toFixed(3)}</td><td>${s.real?s.real[i].toFixed(3):'—'}</td><td>${d?d.current.toFixed(2):'—'}</td><td>${d?d.temperature.toFixed(1):'—'}</td><td>${d?'0x'+d.error.toString(16).padStart(4,'0'):'—'}</td><td>${s.lower[i].toFixed(3)}</td><td>${s.upper[i].toFixed(3)}</td></tr>`}$('joints').innerHTML=html;}
+}
+async function update(){
+ try{const response=await fetch('/api/state');if(!response.ok)throw Error('状态读取失败');draw(await response.json());$('network').textContent='';}
+ catch(error){$('network').textContent='控制服务连接中断；请检查终端和实体手。';$('arm').disabled=true;}
+ if(running)setTimeout(update,250);
+}
+async function beat(){if(!document.hidden)await action('heartbeat');if(running)setTimeout(beat,200)}
+function frame(){const image=new Image();image.onload=()=>{$('preview').src=image.src;if(running)setTimeout(frame,150)};image.onerror=()=>{if(running)setTimeout(frame,600)};image.src='/frame.jpg?t='+Date.now()}
+document.querySelectorAll('[data-pose]').forEach(b=>b.addEventListener('click',()=>action('pose',{pose:b.dataset.pose})));
+document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>action('camera',{camera:b.dataset.camera})));
+$('connect').addEventListener('click',()=>action(current.connected?'disconnect':'connect'));
+$('arm').addEventListener('click',()=>action('arm'));
+$('limits').addEventListener('click',()=>action('limits'));
+$('stop').addEventListener('click',()=>action('stop'));
+document.addEventListener('keydown',e=>{if(e.code==='Escape'){e.preventDefault();action('stop')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(current.armed||current.arming))action('stop')});
+window.addEventListener('pagehide',()=>{running=false});
+beat();update();frame();
+</script></body></html>

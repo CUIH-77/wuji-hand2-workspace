@@ -1,0 +1,241 @@
+{
+  "recorded_date": "2026-12-07",
+  "timezone": "Asia/Singapore",
+  "simulation_runs": [
+    {
+      "run": "20261207-181950-official",
+      "seed": 20261207,
+      "cube_edge_mm": 54,
+      "successes": 3,
+      "trials": 3,
+      "outcomes": [
+        {
+          "trial_idx": 0,
+          "status": "success",
+          "time_to_first_success_s": 1.5400000000000011,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.06432138001552942,
+          "min_ori_error_rad": 0.06432138001552942
+        },
+        {
+          "trial_idx": 1,
+          "status": "success",
+          "time_to_first_success_s": 1.039999999999986,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.08656428309627849,
+          "min_ori_error_rad": 0.08656428309627849
+        },
+        {
+          "trial_idx": 2,
+          "status": "success",
+          "time_to_first_success_s": 0.6199999999999868,
+          "goal_reaches": 2,
+          "final_ori_error_rad": 0.1738925401350494,
+          "min_ori_error_rad": 0.12601203009663997
+        }
+      ],
+      "upstream_commit": "5fcc7118b3c49ecae160802544791f1488badb14",
+      "policy_sha256": "bac968c231525eb7820a535f1fd274566889b2ad20e046af3ba041f8672533aa"
+    },
+    {
+      "run": "20261207-182331-official",
+      "seed": 20261208,
+      "cube_edge_mm": 54,
+      "successes": 5,
+      "trials": 5,
+      "outcomes": [
+        {
+          "trial_idx": 0,
+          "status": "success",
+          "time_to_first_success_s": 1.1400000000000008,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.17835790910340246,
+          "min_ori_error_rad": 0.12102888854553238
+        },
+        {
+          "trial_idx": 1,
+          "status": "success",
+          "time_to_first_success_s": 0.5000000000000004,
+          "goal_reaches": 2,
+          "final_ori_error_rad": 0.0652288329327987,
+          "min_ori_error_rad": 0.05521066599049721
+        },
+        {
+          "trial_idx": 2,
+          "status": "success",
+          "time_to_first_success_s": 0.8199999999999832,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.08450774971295122,
+          "min_ori_error_rad": 0.08450774971295122
+        },
+        {
+          "trial_idx": 3,
+          "status": "success",
+          "time_to_first_success_s": 0.5399999999999885,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.1416268303770919,
+          "min_ori_error_rad": 0.1229360876470731
+        },
+        {
+          "trial_idx": 4,
+          "status": "success",
+          "time_to_first_success_s": 0.679999999999986,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.11088604223470772,
+          "min_ori_error_rad": 0.10848629694108311
+        }
+      ],
+      "upstream_commit": "5fcc7118b3c49ecae160802544791f1488badb14",
+      "policy_sha256": "bac968c231525eb7820a535f1fd274566889b2ad20e046af3ba041f8672533aa"
+    },
+    {
+      "run": "20261207-182850-official",
+      "seed": 20261209,
+      "cube_edge_mm": 54,
+      "successes": 5,
+      "trials": 5,
+      "outcomes": [
+        {
+          "trial_idx": 0,
+          "status": "success",
+          "time_to_first_success_s": 1.7000000000000013,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.09135579821410833,
+          "min_ori_error_rad": 0.09135579821410833
+        },
+        {
+          "trial_idx": 1,
+          "status": "success",
+          "time_to_first_success_s": 0.6999999999999897,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.06043761991504435,
+          "min_ori_error_rad": 0.06000022732211618
+        },
+        {
+          "trial_idx": 2,
+          "status": "success",
+          "time_to_first_success_s": 0.9599999999999795,
+          "goal_reaches": 2,
+          "final_ori_error_rad": 0.04802147939946696,
+          "min_ori_error_rad": 0.04462637398374899
+        },
+        {
+          "trial_idx": 3,
+          "status": "success",
+          "time_to_first_success_s": 0.9399999999999804,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.09158928432009424,
+          "min_ori_error_rad": 0.09158928432009424
+        },
+        {
+          "trial_idx": 4,
+          "status": "success",
+          "time_to_first_success_s": 0.7599999999999838,
+          "goal_reaches": 1,
+          "final_ori_error_rad": 0.042101574814488674,
+          "min_ori_error_rad": 0.042101574814488674
+        }
+      ],
+      "upstream_commit": "5fcc7118b3c49ecae160802544791f1488badb14",
+      "policy_sha256": "bac968c231525eb7820a535f1fd274566889b2ad20e046af3ba041f8672533aa"
+    }
+  ],
+  "interpretation": "Small-sample simulation with ideal object observations, not real-hand success rate.",
+  "replay_check": {
+    "time_scale": 180.8303753410372,
+    "original_duration_s": 1.2200000000000009,
+    "duration_s": 220.61305791606554,
+    "max_joint_excursion_rad": 0.908391523461378,
+    "max_reference_speed_rad_s": 0.0705672641504759,
+    "max_reference_acceleration_rad_s2": 0.12475037450062426,
+    "reference_limits_passed": true,
+    "recorded_pose_clearance_passed": false,
+    "source_self_contacts": [
+      {
+        "source_time_s": 0.48000000000000026,
+        "geom1": "robot/right_finger5_link3_col",
+        "geom2": "robot/right_finger4_tip_sensor_col",
+        "distance_m": -0.000986106778296027
+      },
+      {
+        "source_time_s": 0.49000000000000027,
+        "geom1": "robot/right_finger5_link3_col",
+        "geom2": "robot/right_finger4_tip_sensor_col",
+        "distance_m": -0.00034163962512646917
+      },
+      {
+        "source_time_s": 0.5100000000000002,
+        "geom1": "robot/right_finger5_link3_col",
+        "geom2": "robot/right_finger4_tip_sensor_col",
+        "distance_m": -0.0010137182766549752
+      },
+      {
+        "source_time_s": 0.7300000000000004,
+        "geom1": "robot/right_finger3_link2_col",
+        "geom2": "robot/right_finger4_link2_col",
+        "distance_m": -0.0005168511686946542
+      },
+      {
+        "source_time_s": 0.7300000000000004,
+        "geom1": "robot/right_finger3_link2_col",
+        "geom2": "robot/right_finger4_link3_col",
+        "distance_m": -0.0012003210742765648
+      },
+      {
+        "source_time_s": 0.7300000000000004,
+        "geom1": "robot/right_finger3_link3_col",
+        "geom2": "robot/right_finger4_link2_col",
+        "distance_m": -0.0009193812641407253
+      },
+      {
+        "source_time_s": 0.7300000000000004,
+        "geom1": "robot/right_finger3_link3_col",
+        "geom2": "robot/right_finger4_link3_col",
+        "distance_m": -0.001886603450457179
+      },
+      {
+        "source_time_s": 0.7400000000000004,
+        "geom1": "robot/right_finger3_link2_col",
+        "geom2": "robot/right_finger4_link2_col",
+        "distance_m": -0.00019595647304493195
+      },
+      {
+        "source_time_s": 0.7400000000000004,
+        "geom1": "robot/right_finger3_link2_col",
+        "geom2": "robot/right_finger4_link3_col",
+        "distance_m": -0.0008721748618131797
+      },
+      {
+        "source_time_s": 0.7400000000000004,
+        "geom1": "robot/right_finger3_link3_col",
+        "geom2": "robot/right_finger4_link2_col",
+        "distance_m": -0.0005703293959854871
+      },
+      {
+        "source_time_s": 0.7400000000000004,
+        "geom1": "robot/right_finger3_link3_col",
+        "geom2": "robot/right_finger4_link3_col",
+        "distance_m": -0.0015269722259159298
+      },
+      {
+        "source_time_s": 0.7500000000000004,
+        "geom1": "robot/right_finger3_link3_col",
+        "geom2": "robot/right_finger4_link3_col",
+        "distance_m": -0.0004260674956325181
+      }
+    ],
+    "free_air_dynamic_test": {
+      "status": "stopped",
+      "stop_reason": "Measured joint 14 acceleration: 17.608286 rad/s^2",
+      "time_s": 112.51000000002065,
+      "approach_duration_s": 24.473767071068284,
+      "max_actual_speed": 0.17510301352338506,
+      "max_actual_acceleration": 17.608285828369787,
+      "max_effort_nm": 0.03427743342514139,
+      "gravity_compensation": true,
+      "assumptions": "Palm-up official hand model; cube contact removed; same local output caps and MotionLimits; real mounting, friction and temperature not verified"
+    },
+    "real_hardware_permitted": false
+  },
+  "real_hardware_trajectory_executed": false
+}

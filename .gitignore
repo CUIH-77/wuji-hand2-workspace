@@ -1,0 +1,33 @@
+.venv/
+.venv-control/
+artifacts/
+__pycache__/
+*.py[cod]
+
+# Upstream source is restored at the exact commits in upstream.lock.json.
+/wuji-sdk/
+/wuji-sim/
+/wuji-mjlab/
+
+# Local history and obsolete small-amplitude experiment; never delete on export.
+/.local-history/
+/prepare_air_replay.py
+/run-air-replay-prepare.sh
+/test_prepare_air_replay.py
+
+# Generated exports, simulations, environments and machine-specific data.
+/dist/
+.pixi/
+.pytest_cache/
+*.egg-info/
+MUJOCO_LOG.TXT
+*.log
+*.onnx
+*.npz
+*.zip
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
